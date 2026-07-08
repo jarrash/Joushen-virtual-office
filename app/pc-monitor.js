@@ -2,7 +2,7 @@
 (function() {
     const METRICS_URL = '/pc-metrics';
     const POLL_INTERVAL = 1000;
-    const HISTORY_LEN = 60; // 60 data points (~3 min at 3s interval)
+    const HISTORY_LEN = 60; // 60 data points (~1 min at 1s interval)
 
     // History arrays
     const history = {
@@ -185,8 +185,7 @@
         data.forEach((val, i) => {
             const x = offset + i * step;
             const y = h - (val / 100) * h;
-            if (i === 0) ctx.lineTo(x, y);
-            else ctx.lineTo(x, y);
+            ctx.lineTo(x, y);
         });
         ctx.lineTo(offset + (data.length - 1) * step, h);
         ctx.closePath();

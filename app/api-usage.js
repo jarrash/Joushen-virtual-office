@@ -79,15 +79,15 @@
 
             // Header: provider name + plan/type badge
             html += `<div class="pc-metric-header">
-                <span class="pc-label" style="color:${color}">${displayName}</span>`;
+                <span class="pc-label" style="color:${color}">${escapeHtml(displayName)}</span>`;
             if (authLabel) {
-                html += `<span class="api-auth-tag" style="border-color:${authColor}60; color:${authColor};font-size:8px">${authLabel}</span>`;
+                html += `<span class="api-auth-tag" style="border-color:${authColor}60; color:${authColor};font-size:8px">${escapeHtml(authLabel)}</span>`;
             }
             html += `</div>`;
 
             // Error display
             if (hasError) {
-                html += `<div class="api-warning error" style="font-size:8px;margin:2px 0">${p.error}</div>`;
+                html += `<div class="api-warning error" style="font-size:8px;margin:2px 0">${escapeHtml(p.error)}</div>`;
             }
             if (p.message) {
                 html += `<div class="pc-detail" style="margin-top:4px;opacity:0.7">${escapeHtml(p.message)}</div>`;
@@ -100,21 +100,21 @@
                 if (u.dailyPctLeft != null) {
                     const used = 100 - u.dailyPctLeft;
                     html += buildBar(u.dailyWindow || 'DAY', u.dailyPctLeft, used, color);
-                    if (u.dailyTimeLeft) html += `<div class="pc-detail">${u.dailyTimeLeft} until reset</div>`;
+                    if (u.dailyTimeLeft) html += `<div class="pc-detail">${escapeHtml(u.dailyTimeLeft)} until reset</div>`;
                 }
 
                 // Week window
                 if (u.weeklyPctLeft != null) {
                     const used = 100 - u.weeklyPctLeft;
                     html += buildBar('WEEK', u.weeklyPctLeft, used, color);
-                    if (u.weeklyTimeLeft) html += `<div class="pc-detail">${u.weeklyTimeLeft} until reset</div>`;
+                    if (u.weeklyTimeLeft) html += `<div class="pc-detail">${escapeHtml(u.weeklyTimeLeft)} until reset</div>`;
                 }
 
                 // Month window
                 if (u.monthlyPctLeft != null) {
                     const used = 100 - u.monthlyPctLeft;
                     html += buildBar('MONTH', u.monthlyPctLeft, used, color);
-                    if (u.monthlyTimeLeft) html += `<div class="pc-detail">${u.monthlyTimeLeft} until reset</div>`;
+                    if (u.monthlyTimeLeft) html += `<div class="pc-detail">${escapeHtml(u.monthlyTimeLeft)} until reset</div>`;
                 }
 
                 // Any other windows (generic)
@@ -125,7 +125,7 @@
                         const used = 100 - left;
                         const timeKey = key.replace('PctLeft','TimeLeft');
                         html += buildBar(label, left, used, color);
-                        if (u[timeKey]) html += `<div class="pc-detail">${u[timeKey]} until reset</div>`;
+                        if (u[timeKey]) html += `<div class="pc-detail">${escapeHtml(u[timeKey])} until reset</div>`;
                     }
                 }
 
@@ -159,7 +159,7 @@
 
     function buildBar(label, pctLeft, usedPct, color) {
         let html = `<div class="pc-metric-header" style="margin-top:4px">
-            <span class="pc-label">${label}</span>
+            <span class="pc-label">${escapeHtml(label)}</span>
             <span class="pc-value" style="color:${getValColor(usedPct)}">${Math.round(pctLeft)}% left</span>
         </div>`;
         html += `<div class="pc-bar-track"><div class="pc-bar" style="width:${usedPct}%;background:${getBarGrad(usedPct, color)}"></div></div>`;

@@ -385,6 +385,7 @@
       if (Array.isArray(data) && data.length > 0) {
         const tab = data.find(t =>
           t.type === 'page' &&
+          typeof t.url === 'string' &&
           !t.url.startsWith('devtools://') &&
           !t.url.startsWith('chrome-extension://')
         ) || data[0];
